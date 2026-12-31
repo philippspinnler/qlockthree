@@ -6,6 +6,7 @@ from util import hour_ein, hours, minutes, dots, word_es, word_ist
 from util.countdown import draw_number, is_countdown
 from util.firework import firework, is_new_year
 from util.scroll import scroll
+from util.swiss_cross import draw_swiss_cross, is_swiss_national_day_hour
 from util.wifi import check_wifi
 
 light_sensor_pin = 40
@@ -48,6 +49,10 @@ def main():
         now = datetime.datetime.now()
         if is_countdown(now):
             draw_number(strip, 60 - now.second)
+            continue
+
+        if is_swiss_national_day_hour(now):
+            draw_swiss_cross(strip)
             continue
 
         if is_new_year(now):
