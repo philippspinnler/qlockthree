@@ -4,6 +4,7 @@ import time
 from strip import WS2812b
 from util import hour_ein, hours, minutes, dots, word_es, word_ist
 from util.firework import firework, is_new_year
+from util.scroll import scroll
 from util.wifi import check_wifi
 
 light_sensor_pin = 40
@@ -44,6 +45,7 @@ def main():
 
         if is_new_year(datetime.datetime.now()):
             firework(strip)
+            scroll(strip, "HAPPY NEW YEAR")
 
         now = datetime.datetime.now()
         state = (now.hour, now.minute, strip.is_environment_bright)
