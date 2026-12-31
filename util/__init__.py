@@ -1,2 +1,1 @@
-from mapping import *
-from wifi import *
+from .mapping import *

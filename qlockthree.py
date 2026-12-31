@@ -1,78 +1,57 @@
-import os
-
-import RPi.GPIO as GPIO
 import datetime
 import time
 
-from strip import WS2801, WS2812b
+from strip import WS2812b
 from util import hour_ein, hours, minutes, dots, word_es, word_ist
-from util.party import color_generator
+from util.firework import firework, is_new_year
 from util.wifi import check_wifi
 
 light_sensor_pin = 40
-GPIO.setmode(GPIO.BOARD)
-GPIO.setup(light_sensor_pin, GPIO.IN)
 
 
-def draw_words(strip):
-    for led in word_es + word_ist:
-        strip.set_pixel(led)
+def get_leds(now):
+    hour = now.hour
+    minute = now.minute // 5 * 5
 
-    now = datetime.datetime.now()
-
-    current_hour = now.hour
-    current_minute = now.minute // 5 * 5
-
-    if current_minute > 20:
-        if current_hour == 23:
-            current_hour = 0
-        else:
-            current_hour = current_hour + 1
+    if minute > 20:
+        hour = (hour + 1) % 24
 
     # show "ein uhr" and not "eins uhr"
-    if current_minute == 0 and (current_hour == 1 or current_hour == 13):
-        for led in hour_ein:
-            strip.set_pixel(led)
-    else:
-        for led in hours[current_hour]:
-            strip.set_pixel(led)
+    hour_leds = hour_ein if minute == 0 and hour in (1, 13) else hours[hour]
 
-    for led in minutes[current_minute]:
+    return word_es + word_ist + hour_leds + minutes[minute] + dots.get(now.minute % 5, [])
+
+
+def draw_words(strip, now):
+    for led in get_leds(now):
         strip.set_pixel(led)
-
-    dot = datetime.datetime.now().minute - (datetime.datetime.now().minute // 5 * 5)
-    if dot > 0:
-        for led in dots[dot]:
-            strip.set_pixel(led)
-
     strip.show()
 
 
-if __name__ == "__main__":
-    strip_type = os.environ.get('QLOCKTHREE_STRIP_TYPE')
+def main():
+    import RPi.GPIO as GPIO
 
-    if strip_type == 'ws2801':
-        strip = WS2801()
-    else:
-        strip = WS2812b()
+    GPIO.setmode(GPIO.BOARD)
+    GPIO.setup(light_sensor_pin, GPIO.IN)
 
-    strip.test()
-
+    strip = WS2812b()
     check_wifi(strip)
 
-    # strip.color_generator = color_generator
-
-    last_timestamp = None
-    was_environment_bright = True
+    last_state = None
     while True:
-        is_environment_bright = False if GPIO.input(light_sensor_pin) == GPIO.HIGH else True
+        strip.is_environment_bright = GPIO.input(light_sensor_pin) != GPIO.HIGH
 
-        strip.is_environment_bright = is_environment_bright
+        if is_new_year(datetime.datetime.now()):
+            firework(strip)
 
-        current_timestamp = str(datetime.datetime.now().hour) + str(datetime.datetime.now().minute)
-        if last_timestamp is None or last_timestamp != current_timestamp or is_environment_bright != was_environment_bright:
-            draw_words(strip)
+        now = datetime.datetime.now()
+        state = (now.hour, now.minute, strip.is_environment_bright)
+        if state != last_state:
+            draw_words(strip, now)
+            last_state = state
 
-        last_timestamp = current_timestamp
-        was_environment_bright = is_environment_bright
         time.sleep(1)
+
+
+if __name__ == "__main__":
+    main()
