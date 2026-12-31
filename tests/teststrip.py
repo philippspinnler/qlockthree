@@ -3,7 +3,10 @@ from strip import Strip
 
 class TestStrip(Strip):
 
+    def __init__(self):
+        super(TestStrip, self).__init__()
+        self.frames = []
+
     def show(self):
-        self.last_changes = self.get_changes()
-        self.leds_currently_on = self.leds_to_turn_on
-        self.leds_to_turn_on = []
+        self.frames.append(self.leds)
+        self.leds = {}

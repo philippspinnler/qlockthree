@@ -20,12 +20,7 @@ class WS2812b(Strip):
         self.strip.begin()
 
     def show(self):
-        turn_off, turn_on = self.get_changes()
-        for led in turn_off:
-            self.strip.setPixelColorRGB(led['led_nr'], 0, 0, 0)
-        for led in turn_on:
-            self.strip.setPixelColorRGB(led['led_nr'], led['r'], led['g'], led['b'])
-
+        for led in range(LED_COUNT):
+            self.strip.setPixelColorRGB(led, *self.leds.get(led, (0, 0, 0)))
         self.strip.show()
-        self.leds_currently_on = self.leds_to_turn_on
-        self.leds_to_turn_on = []
+        self.leds = {}

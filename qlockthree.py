@@ -14,10 +14,11 @@ def get_leds(now):
     minute = now.minute // 5 * 5
 
     if minute > 20:
-        hour = (hour + 1) % 24
+        hour += 1
+    hour %= 12
 
     # show "ein uhr" and not "eins uhr"
-    hour_leds = hour_ein if minute == 0 and hour in (1, 13) else hours[hour]
+    hour_leds = hour_ein if minute == 0 and hour == 1 else hours[hour]
 
     return word_es + word_ist + hour_leds + minutes[minute] + dots.get(now.minute % 5, [])
 

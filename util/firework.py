@@ -3,8 +3,6 @@ import math
 import random
 import time
 
-from strip import Color
-
 COLUMNS = 11
 ROWS = 10
 MAX_ROCKETS = 2
@@ -16,7 +14,7 @@ MAX_LIGHT = 13000
 
 
 def is_new_year(now):
-    return (now.month, now.day, now.hour, now.minute) == (1, 1, 0, 0) and now.second < 30
+    return (now.month, now.day, now.hour, now.minute) == (1, 1, 0, 0)
 
 
 def led_at(x, y):
@@ -56,7 +54,7 @@ def render(bursts, now):
     return dict((led, rgb) for led, rgb in pixels.items() if any(rgb))
 
 
-def firework(strip, seconds=30):
+def firework(strip, seconds=60):
     bursts = []
     next_burst = 0
     end = time.time() + seconds
@@ -73,6 +71,6 @@ def firework(strip, seconds=30):
             next_burst = now + random.uniform(1, 2)
 
         for led, rgb in render(bursts, now).items():
-            strip.set_pixel(led, Color(*rgb))
+            strip.set_pixel(led, rgb)
         strip.show()
         time.sleep(0.03)

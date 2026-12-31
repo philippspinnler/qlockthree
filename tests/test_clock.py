@@ -24,29 +24,17 @@ assert at(23, 59) == leds(minute_fuenf, word_vor, hour_zwoelf, dots[4])
 for minute in range(24 * 60):
     assert all(0 <= led < 114 for led in at(minute // 60, minute % 60))
 
-# only changed leds are updated, and all of them when the brightness changes
 strip = TestStrip()
-draw_words(strip, datetime.datetime(2026, 1, 1, 10, 0))
 draw_words(strip, datetime.datetime(2026, 1, 1, 10, 1))
-assert [[led["led_nr"] for led in change] for change in strip.last_changes] == [[], [dot_top_left]]
 strip.is_environment_bright = False
-draw_words(strip, datetime.datetime(2026, 1, 1, 10, 1))
-assert len(strip.last_changes[1]) == len(at(10, 1))
-
+draw_words(strip, datetime.datetime(2026, 1, 1, 10, 2))
+assert strip.frames == [dict.fromkeys(at(10, 1), (200, 200, 200)), dict.fromkeys(at(10, 2), (30, 30, 15))]
 
 # wifi: red until connected, then green
-class WifiStrip(TestStrip):
-    colors = []
-
-    def show(self):
-        led = self.leds_to_turn_on[0]
-        self.colors.append((led["r"], led["g"], led["b"]))
-        super(WifiStrip, self).show()
-
-
 answers = [False, False, True]
 wifi.is_connected = lambda: answers.pop(0)
 wifi.time.sleep = lambda seconds: None
-wifi.check_wifi(WifiStrip())
-assert WifiStrip.colors == [(139, 0, 0), (139, 0, 0), (0, 128, 0)]
+strip = TestStrip()
+wifi.check_wifi(strip)
+assert strip.frames == [dict.fromkeys(word_wifi, color) for color in (strip.color_red, strip.color_red, strip.color_green)]
 print("ok")

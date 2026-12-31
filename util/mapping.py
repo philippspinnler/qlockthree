@@ -9,13 +9,10 @@ word_vor = [7, 15, 28]
 word_wifi = [35, 48, 55, 68]
 word_nach = [75, 88, 95, 109]
 word_uhr = [82, 101, 103]
-word_ken = [31, 29, 26]
-word_mayca = [71, 70, 46, 24, 79]
 
 minute_fuenf = [112, 92, 91, 72]
 minute_zehn = [9, 13, 30, 33]
 minute_zwanzig = [50, 53, 70, 73, 90, 93, 111]
-minute_dreiviertel = [8, 14, 29, 34, 49, 54, 69, 74, 89, 94, 110]
 minute_viertel = [49, 54, 69, 74, 89, 94, 110]
 minute_halb = [6, 16, 27, 36]
 
@@ -60,19 +57,7 @@ hours = {
     8: hour_acht,
     9: hour_neun,
     10: hour_zehn,
-    11: hour_elf,
-    12: hour_zwoelf,
-    13: hour_eins,
-    14: hour_zwei,
-    15: hour_drei,
-    16: hour_vier,
-    17: hour_fuenf,
-    18: hour_sechs,
-    19: hour_sieben,
-    20: hour_acht,
-    21: hour_neun,
-    22: hour_zehn,
-    23: hour_elf
+    11: hour_elf
 }
 
 dots = {
