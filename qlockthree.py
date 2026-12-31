@@ -3,6 +3,7 @@ import time
 
 from strip import WS2812b
 from util import hour_ein, hours, minutes, dots, word_es, word_ist
+from util.countdown import draw_number, is_countdown
 from util.firework import firework, is_new_year
 from util.scroll import scroll
 from util.wifi import check_wifi
@@ -41,9 +42,14 @@ def main():
 
     last_state = None
     while True:
+        time.sleep(1 - time.time() % 1)  # wake up right at the next second
         strip.is_environment_bright = GPIO.input(light_sensor_pin) != GPIO.HIGH
 
         now = datetime.datetime.now()
+        if is_countdown(now):
+            draw_number(strip, 60 - now.second)
+            continue
+
         if is_new_year(now):
             end = time.time() + 60 - now.second
             scroll(strip, "HAPPY NEW YEAR")
@@ -54,8 +60,6 @@ def main():
         if state != last_state:
             draw_words(strip, now)
             last_state = state
-
-        time.sleep(1 - time.time() % 1)  # wake up right at the next second
 
 
 if __name__ == "__main__":
