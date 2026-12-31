@@ -43,9 +43,11 @@ def main():
     while True:
         strip.is_environment_bright = GPIO.input(light_sensor_pin) != GPIO.HIGH
 
-        if is_new_year(datetime.datetime.now()):
-            firework(strip)
+        now = datetime.datetime.now()
+        if is_new_year(now):
+            end = time.time() + 60 - now.second
             scroll(strip, "HAPPY NEW YEAR")
+            firework(strip, end - time.time())
 
         now = datetime.datetime.now()
         state = (now.hour, now.minute, strip.is_environment_bright)
@@ -53,7 +55,7 @@ def main():
             draw_words(strip, now)
             last_state = state
 
-        time.sleep(1)
+        time.sleep(1 - time.time() % 1)  # wake up right at the next second
 
 
 if __name__ == "__main__":

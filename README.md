@@ -5,7 +5,7 @@ Word clock for a Raspberry Pi with 114 WS2812b LEDs (data on GPIO 18) and a ligh
 - Shows the time in German words, plus one corner dot per extra minute.
 - Dims in a dark room.
 - At startup, `WIFI` is red while waiting for a connection (at most 30 seconds) and green once connected.
-- On January 1st at 00:00, it shows one minute of fireworks, then `HAPPY NEW YEAR` scrolls by.
+- On January 1st at 00:00, `HAPPY NEW YEAR` scrolls by, followed by fireworks until 00:01.
 
 Needs `RPi.GPIO` and `rpi_ws281x`. The LEDs need root:
 

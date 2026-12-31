@@ -54,7 +54,7 @@ def render(bursts, now):
     return dict((led, rgb) for led, rgb in pixels.items() if any(rgb))
 
 
-def firework(strip, seconds=60):
+def firework(strip, seconds):
     bursts = []
     next_burst = 0
     end = time.time() + seconds
